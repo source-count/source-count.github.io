@@ -1,0 +1,2 @@
+tunteja 8760 eroja E3–E6-sääntöön 0
+pilotti.py hyväksyi 5040 tuntia samalla tuloksella ja kieltäytyi 3720 tunnista

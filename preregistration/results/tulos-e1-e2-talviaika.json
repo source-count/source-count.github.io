@@ -1,0 +1,119 @@
+{
+  "tiedosto": "E:/HBase-fingrid-data/campaigns/fingrid-revision-shadow-v2/observations.jsonl",
+  "rivit": 142696,
+  "sha256": "da26243051a1a17a71bca258f8e871582146b0a799743268653d2a274b3f1078",
+  "kategoriat": {
+    "358": [
+      "AB01",
+      "AB02"
+    ],
+    "359": [
+      "E13",
+      "E14",
+      "E16"
+    ]
+  },
+  "tulokset": [
+    {
+      "vertailu": "A: 358 summa vs 359 summa (samat mittarit)",
+      "tapauksia": 330,
+      "tunteja": 4320,
+      "pearson_r": 0.9999,
+      "spearman_rho": 0.9999,
+      "permutaatio_p": 9.999000099990002e-05,
+      "permutaatio_rho_keskiarvo": 0.2954,
+      "permutaatio_rho_95": [
+        0.2178,
+        0.3736
+      ],
+      "molemmat_nollasta_poikkeavia": 330,
+      "sama_suunta": 330,
+      "suhde_b_per_a_mediaani": 1.0002,
+      "suhde_b_per_a_kvartiilit": [
+        0.9986,
+        1.0037
+      ]
+    },
+    {
+      "vertailu": "358 AB01 vs 358 AB02 (eri mittarit)",
+      "tapauksia": 330,
+      "tunteja": 4320,
+      "pearson_r": 0.2149,
+      "spearman_rho": 0.5463,
+      "permutaatio_p": 9.999000099990002e-05,
+      "permutaatio_rho_keskiarvo": 0.3267,
+      "permutaatio_rho_95": [
+        0.2607,
+        0.3933
+      ],
+      "molemmat_nollasta_poikkeavia": 330,
+      "sama_suunta": 301,
+      "suhde_b_per_a_mediaani": 0.1204,
+      "suhde_b_per_a_kvartiilit": [
+        0.0348,
+        0.388
+      ]
+    },
+    {
+      "vertailu": "359 E13 vs 359 E14 (eri mittarit)",
+      "tapauksia": 330,
+      "tunteja": 4320,
+      "pearson_r": -0.0976,
+      "spearman_rho": -0.1004,
+      "permutaatio_p": 0.6646335366463354,
+      "permutaatio_rho_keskiarvo": -0.1197,
+      "permutaatio_rho_95": [
+        -0.2073,
+        -0.0334
+      ],
+      "molemmat_nollasta_poikkeavia": 305,
+      "sama_suunta": 223,
+      "suhde_b_per_a_mediaani": 0.0,
+      "suhde_b_per_a_kvartiilit": [
+        0.0,
+        0.0001
+      ]
+    },
+    {
+      "vertailu": "359 E13 vs 359 E16 (eri mittarit)",
+      "tapauksia": 330,
+      "tunteja": 4320,
+      "pearson_r": 0.1203,
+      "spearman_rho": 0.1722,
+      "permutaatio_p": 0.0006999300069993001,
+      "permutaatio_rho_keskiarvo": 0.0226,
+      "permutaatio_rho_95": [
+        -0.0648,
+        0.1097
+      ],
+      "molemmat_nollasta_poikkeavia": 229,
+      "sama_suunta": 166,
+      "suhde_b_per_a_mediaani": 0.0,
+      "suhde_b_per_a_kvartiilit": [
+        0.0,
+        0.0009
+      ]
+    },
+    {
+      "vertailu": "359 E14 vs 359 E16 (eri mittarit)",
+      "tapauksia": 330,
+      "tunteja": 4320,
+      "pearson_r": -0.0137,
+      "spearman_rho": 0.1826,
+      "permutaatio_p": 0.0013998600139986002,
+      "permutaatio_rho_keskiarvo": 0.0258,
+      "permutaatio_rho_95": [
+        -0.0723,
+        0.1243
+      ],
+      "molemmat_nollasta_poikkeavia": 215,
+      "sama_suunta": 142,
+      "suhde_b_per_a_mediaani": 0.0,
+      "suhde_b_per_a_kvartiilit": [
+        0.0,
+        78.4015
+      ]
+    }
+  ],
+  "alkaen": "2026-10-16"
+}

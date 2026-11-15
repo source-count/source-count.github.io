@@ -1,0 +1,4 @@
+ajoja 30 2026-10-16 ... 2026-11-14
+124 peräkkäiset parit: vertailuja 122473 muuttuneita 0 | ensimmäinen vs viimeinen ajo: vertailuja 1536 muuttuneita 0
+193 peräkkäiset parit: vertailuja 528712 muuttuneita 0 | ensimmäinen vs viimeinen ajo: vertailuja 6240 muuttuneita 0
+358 peräkkäiset parit: vertailuja 58464 muuttuneita 38878 | ensimmäinen vs viimeinen ajo: vertailuja 672 muuttuneita 672

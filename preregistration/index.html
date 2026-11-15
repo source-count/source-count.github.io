@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preregistration</title>
-<meta name="description" content="Six predictions on revision fingerprints in Finnish electricity data, written on 16 October 2026 before the deciding data existed.">
+<meta name="description" content="Six predictions on revision fingerprints in Finnish electricity data, written on 16 October 2026 before the deciding data existed, and their results.">
 <style>
 :root {
   color-scheme: light;
@@ -35,6 +35,13 @@ h2 { font-size: 20px; margin: 32px 0 8px; }
 .file h3 { font-size: 17px; margin: 0 0 4px; }
 .file p { margin: 4px 0; color: var(--ink-2); font-size: 15px; }
 code { font: 13px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--border); }
+th { font-weight: 600; }
+td.verdict { font-weight: 600; white-space: nowrap; }
+td p { margin: 0 0 4px; }
+.detail { color: var(--ink-2); }
 footer { margin-top: 48px; color: var(--ink-2); font-size: 14px; }
 </style>
 </head>
@@ -42,8 +49,85 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 14px; }
 <main>
 <nav><a href="../">Source Count</a></nav>
 <h1>Preregistration: revision fingerprints</h1>
-<p class="lead">Six predictions (E1–E6), written on 16 October 2026 before the data that decides them existed, and two addenda. The files are in Finnish and are published here byte for byte.</p>
+<p class="lead">Six predictions (E1–E6), written on 16 October 2026 before the data that decides them existed, and their results, scored on 15 November 2026. Two addenda were written on 16 October and a third during scoring. The prediction files are in Finnish and are published here byte for byte.</p>
 
+<h2>Results</h2>
+<p>Under the registered methods, E3 and E4 hit, and E1, E2, E5 and E6 could not be evaluated. With the documented winter-time fix to the E1–E2 script (addendum 3, below), the count is three hits (E1, E3, E4), one miss (E2) and two not evaluable (E5, E6).</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Prediction</th><th>Result</th><th>What was measured</th></tr></thead>
+<tbody>
+<tr>
+  <td>E1<br><span class="detail">totals of 358 and 359; ratio 359/358</span></td>
+  <td class="verdict">Hit*</td>
+  <td><p>Same direction in 330 of 330 cases. Median ratio 1.0002, quartiles 0.9986–1.0037.</p><p class="detail">*With the winter-time fix to the script. Registered method: not evaluable.</p></td>
+</tr>
+<tr>
+  <td>E2<br><span class="detail">358 AB01 and AB02; ratio AB02/AB01</span></td>
+  <td class="verdict">Miss*</td>
+  <td><p>Median ratio 0.120, outside 0.8–1.25 as predicted. But same direction in 301 of 330 cases (91.2 %); the prediction required under 90 %.</p><p class="detail">*With the winter-time fix to the script. Registered method: not evaluable.</p></td>
+</tr>
+<tr>
+  <td>E3<br><span class="detail">totals of 360 and 361 against 358; ratios 360/358 and 361/358</span></td>
+  <td class="verdict">Hit</td>
+  <td><p>Both: same direction in 836 of 841 cases (99.4 %), median ratio 1.000. Quartiles 0.994–1.005 (360) and 0.990–1.005 (361).</p></td>
+</tr>
+<tr>
+  <td>E4<br><span class="detail">total of 362 against 358; ratio 362/358</span></td>
+  <td class="verdict">Hit</td>
+  <td><p>Median ratio 0.00056, quartiles −0.0021–0.0066. Same direction in 491 of 795 cases (61.8 %).</p></td>
+</tr>
+<tr>
+  <td>E5<br><span class="detail">124 against 358 total</span></td>
+  <td class="verdict">Not evaluable</td>
+  <td><p>Dataset 124 was not corrected in any of 1,247 cases. At least 10 were needed.</p></td>
+</tr>
+<tr>
+  <td>E6<br><span class="detail">124 and 193</span></td>
+  <td class="verdict">Not evaluable</td>
+  <td><p>Neither dataset was corrected in any of 1,305 cases. At least 10 were needed.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A case is the summed correction of one Finnish calendar day's hours between two consecutive captures of those hours. For E3–E6 the two captures are on consecutive days. For E1–E2 they are 1, 3, 4, 7 or 14 days apart, so the earlier one can fall before 16 October.</p>
+<p>E3–E6 used all 30 daily captures from 16 October to 14 November 2026: 29 scheduled and one started by hand on 16 October. Every one completed. E1–E2 used the 142,696 lines of the existing capture file recorded before 15 November 00:00 UTC. The first 86,542 of them are byte for byte the lines that existed when the predictions were written.</p>
+
+<h2>The datasets</h2>
+<p>All are open data at data.fingrid.fi. Datasets 358–362 come from Fingrid Datahub and aggregate hourly metering data from accounting points in Finnish distribution networks. Datasets 124 and 193 are calculated by Fingrid.</p>
+<ul>
+  <li><a href="https://data.fingrid.fi/en/datasets/358">358</a>: electricity consumption by customer type. AB01 = companies, AB02 = consumers.</li>
+  <li><a href="https://data.fingrid.fi/en/datasets/359">359</a>: electricity consumption by metering method.</li>
+  <li><a href="https://data.fingrid.fi/en/datasets/360">360</a>: electricity consumption by user group.</li>
+  <li><a href="https://data.fingrid.fi/en/datasets/361">361</a>: electricity consumption by estimated yearly consumption.</li>
+  <li><a href="https://data.fingrid.fi/en/datasets/362">362</a>: small-scale electricity surplus production by production type.</li>
+  <li><a href="https://data.fingrid.fi/en/datasets/124">124</a>: electricity consumption in Finland, calculated from Fingrid's production measurements as production + imports − exports. 15-minute values.</li>
+  <li><a href="https://data.fingrid.fi/en/datasets/193">193</a>: electricity consumption in Finland, calculated from production and cross-border transfers measured in real time by Fingrid's operation control system. 3-minute values.</li>
+</ul>
+
+<h2>What the results do and do not show</h2>
+<p><strong>The hits in E1 and E3 are close to built in.</strong> Datasets 358, 359, 360 and 361 break consumption down in different ways, and their totals were corrected by practically the same amount. The hits confirm that the four totals behave as one source. They are not independent evidence about meters.</p>
+<p><strong>The ratio conditions in E2 and E4 are met largely by size.</strong> AB02 is about half the size of AB01 (median 0.52 over the hours of the 14 November capture), and dataset 362 is about 0.2 % of 358 (check listed below). So the median ratio of the corrections would be far from 1 even if the corrections always moved in the same direction. The informative part is the direction. In E4 the direction agreed in 62 % of cases. In E2 it agreed in 91 %, against 70 % (308 of 440) in the pilot that the prediction was based on. That is why E2 missed. The scoring does not say why the share rose.</p>
+<p><strong>E5 and E6 say nothing about measurement roots.</strong> Fingrid's consumption series 124 and 193 were not corrected at all during the 30 days. A check written after scoring, and not preregistered, compared each pair of consecutive captures value by value: 0 changes in 122,473 comparisons for 124 and 0 in 528,712 for 193, against 38,878 changes in 58,464 comparisons for 358. The script and its output are listed below. Each capture reached about 45 days back, so later corrections are not ruled out. A series that was not corrected in this period left no correction fingerprint to compare.</p>
+
+<h2>Deviation in E1–E2</h2>
+<p>The registered E1–E2 script assumed that every hour falls in summer time (UTC+3) and refused other hours. Summer time ended on 25 October, inside the scoring period. On 15 November at 12:35:29 UTC the script stopped at a winter-time hour without producing any result. The hour at which it stops varies between runs, but it always stops. Under the registered method, E1 and E2 are therefore not evaluable.</p>
+<p>Addendum 3 records this and the fix: the EU summer-time rule that addendum 1 had already fixed for E3–E6 on 16 October. The fix changes only the function that assigns an hour to a Finnish calendar day. Over all 8,760 hours of 2026 it gives the same day as the E3–E6 script. Nothing else in the method changed.</p>
+<p>The fix was not the only possible one. Assigning hours to UTC days instead of Finnish days would have turned E2 into a hit: 160 of 180 cases in the same direction (88.9 %). Keeping UTC+3 or UTC+2 all year would not have changed either verdict (E2: 90.6 % and 90.3 %). The rule used is the one fixed in addendum 1, and the registered script itself defines a case by the Finnish calendar day. This comparison was made after scoring; its script is listed below.</p>
+<p>The order of events on 15 November (UTC):</p>
+<ul>
+  <li>12:35:29: the registered E1–E2 script fails.</li>
+  <li>12:36:50: sha256 of the fixed script computed. No E1–E6 result had been seen.</li>
+  <li>12:37: draft of addendum 3 written (published below).</li>
+  <li>12:37:50: E3–E6 run with the registered script and command. From here on its results had been seen.</li>
+  <li>About 12:40: the author approves the fixed run, with an e-mail timestamp first.</li>
+  <li>12:41: addendum 3 finalised. The heading and the opening paragraph changed and a folder name was added; the description of the fix is the same as in the draft.</li>
+  <li>12:41:19: the sha256 values of addendum 3, the fixed script, the E1–E2 data and the E3–E6 output e-mailed to the author.</li>
+  <li>12:41:31: fixed E1–E2 run.</li>
+</ul>
+<p>None of these times has an independent witness: the e-mail can only be shown by the author, and the file times come from the author's computer. The E1–E2 results above are reported as a deviation, not as results of the registered method.</p>
+
+<h2>Files</h2>
 <div class="file">
   <h3><a href="ENNUSTEET.md">ENNUSTEET.md</a>: the predictions</h3>
   <p>Written 2026-10-16 12:37 UTC. E-mailed to the author as a timestamp at 12:41:49 UTC.</p>
@@ -65,19 +149,109 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 14px; }
   <p>Internet Archive copy: <a href="https://web.archive.org/web/20261016164415/https://source-count.github.io/preregistration/ENNUSTEET-LISAYS-2.md">2026-10-16 16:44:15 UTC</a></p>
 </div>
 
+<div class="file">
+  <h3><a href="ENNUSTEET-LISAYS-3.md">ENNUSTEET-LISAYS-3.md</a>: addendum 3</h3>
+  <p>Written on 2026-11-15 during scoring: drafted at 12:37 UTC before any result, finalised at 12:41 UTC after the E3–E6 results, and e-mailed at 12:41:19 UTC. Records that the registered E1–E2 script failed on winter-time hours, and the fix used. It mentions the scoring notes (PISTEYTYS.md), an unpublished working file; the e-mail time it refers to is given on this page. It has no independent timestamp from before the fixed run.</p>
+  <p>sha256 <code>af8283161f8f351cc1737549d323784809963a1673ed1aeeae0b48405a034e1b</code></p>
+</div>
+
+<div class="file">
+  <h3><a href="ENNUSTEET-LISAYS-3-LUONNOS.md">ENNUSTEET-LISAYS-3-LUONNOS.md</a>: draft of addendum 3</h3>
+  <p>Written 2026-11-15 12:37 UTC, before any E1–E6 result had been seen. The final addendum 3 quotes its sha256. Published so that the changes made after the E3–E6 results can be compared.</p>
+  <p>sha256 <code>47d08d85b24f7e4f77c47a48a45aa250500e601cec1badbb23ab9bb82cc2a6ca</code></p>
+</div>
+
+<h2>Data</h2>
+<p>The captured data used for scoring is published here. It contains open data from Fingrid and Fingrid Datahub Oy (data.fingrid.fi) under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The API responses are stored exactly as they were received. <a href="data/README.txt">data/README.txt</a> explains the files and how to rerun the scripts on them. Run on these files, the scripts reproduce the outputs listed below: the E3–E6 output byte for byte, and the E1–E2 output except for the input path that it records.</p>
+
+<div class="file">
+  <h3><a href="data/sormenjalki-20261016-20261114.tar">data/sormenjalki-20261016-20261114.tar</a>: data for E3–E6</h3>
+  <p>The 30 daily captures from 16 October to 14 November 2026: 30 manifests and the 240 API responses they list, 27.0 MB. The E3–E6 output gives the sha256 of every manifest, and each manifest gives the sha256 of every response.</p>
+  <p>sha256 <code>10eeb3aadf790d4148b13269cc4f74f99edc5f7244561543c790239348683b2a</code></p>
+</div>
+
+<div class="file">
+  <h3><a href="data/observations-142696.jsonl.gz">data/observations-142696.jsonl.gz</a>: data for E1–E2</h3>
+  <p>The 142,696 lines of the existing capture file recorded before 15 November 00:00 UTC, 9.0 MB compressed. Uncompressed, its sha256 is <code>da26243051a1a17a71bca258f8e871582146b0a799743268653d2a274b3f1078</code>, the value in addendum 3 and in the E1–E2 output.</p>
+  <p>sha256 of the compressed file <code>a4213e8ad5b5dc1221466eb96075a04ef4a2552e6934b2b7226b8c7f4b61525b</code></p>
+</div>
+
+<h2>Scripts and outputs</h2>
+
+<div class="file">
+  <h3><a href="scripts/pilotti.py">scripts/pilotti.py</a>: registered E1–E2 script</h3>
+  <p>Named in ENNUSTEET.md. Fails on winter-time hours (see above).</p>
+  <p>sha256 <code>5635153c9093fac870c38ae4a8af488c049dabac17841ad31b5df005cb9b1564</code></p>
+</div>
+
+<div class="file">
+  <h3><a href="scripts/pilotti_talviaika.py">scripts/pilotti_talviaika.py</a>: E1–E2 script with the winter-time fix</h3>
+  <p>Named in addendum 3. Differs from pilotti.py only in the calendar-day function, one added constant and a comment.</p>
+  <p>sha256 <code>8170a7c9ba97845f499e2c0b6eb6ddaacde47ac14a1d5d0bba3aaf7dfa35ef24</code></p>
+</div>
+
+<div class="file">
+  <h3><a href="scripts/analyysi_e3_e6.py">scripts/analyysi_e3_e6.py</a>: registered E3–E6 script</h3>
+  <p>Named in addendum 1, with its tests <a href="scripts/tests_analyysi/test_analyysi.py">test_analyysi.py</a> (<code>b73edc786202a07af3710f50cb48eb0fa6c4f90ee1d93c9f6126103e848e29f0</code>) and mutation checks <a href="scripts/tests_analyysi/mutaatiot.py">mutaatiot.py</a> (<code>85c22f658c77ba04fd2ffdb64c9f247dd40150877f3a3337301584b0f2584636</code>). On 15 November the tests passed 13 of 13 and the mutation checks caught 10 of 10 mutants.</p>
+  <p>sha256 <code>4380cb610e361bfe7a1d731668f7bff2f8404d8ac9d5413c8043a0361a3e6339</code></p>
+</div>
+
+<div class="file">
+  <h3><a href="results/tulos-e3-e6.json">results/tulos-e3-e6.json</a>: E3–E6 output</h3>
+  <p>Registered script and command, run 2026-11-15 12:37:50 UTC.</p>
+  <p>sha256 <code>397851a1611248904e8fad9609941eccf305b160f544f2f3e0f38075ba49e2bd</code></p>
+</div>
+
+<div class="file">
+  <h3><a href="results/tulos-e1-e2-talviaika.json">results/tulos-e1-e2-talviaika.json</a>: E1–E2 output with the fix</h3>
+  <p>Run 2026-11-15 12:41:31 UTC. The first comparison is E1 and the second is E2. The other three are pilot comparisons that the predictions do not cover.</p>
+  <p>sha256 <code>7676dfde867b66cc60e0d1c3d587b1423606741e41cd5d3600815a126517d7c1</code></p>
+</div>
+
+<h2>Checks written after scoring</h2>
+<p>These checks were not preregistered. They back statements on this page, and they run on the published data.</p>
+
+<div class="file">
+  <h3>Datasets 124 and 193: <a href="scripts/tarkista_124_193.py">script</a> and <a href="results/tarkistus-124-193.txt">output</a></h3>
+  <p>Compares the raw values of consecutive captures directly. Run 2026-11-15 13:29 UTC.</p>
+  <p>script <code>7def8bb93dc5a9d3f948c5da092160681b28dbf937beb4d33b4205bbf56d7fec</code></p>
+  <p>output <code>ba742d3d4e1159d42cc28bfded312d91a291b1753e4d5c850c7e0d4948e3879e</code></p>
+</div>
+
+<div class="file">
+  <h3>Day rules for E1–E2: <a href="scripts/herkkyys_paivasaanto.py">script</a> and <a href="results/herkkyys-paivasaanto.txt">output</a></h3>
+  <p>E1 and E2 under the rule used, UTC days, UTC+3 all year and UTC+2 all year, and the capture intervals. Run 2026-11-15 13:42 UTC.</p>
+  <p>script <code>fad39796341d4ef28bc1383e70ef5aaf2a8c7fa2cdbb1b0682449401b8c66282</code></p>
+  <p>output <code>481704a522f0519721ca9251c74eff4ba024b18f092a2890c3ccbbf623d27201</code></p>
+</div>
+
+<div class="file">
+  <h3>Sizes of AB02 and 362: <a href="scripts/tasot.py">script</a> and <a href="results/tasot.txt">output</a></h3>
+  <p>Hourly AB02/AB01 and 362/358 in the 14 November capture. Run 2026-11-15 13:42 UTC.</p>
+  <p>script <code>652f48fceef044da81e5afbce6db7de984c5ff5a330a234210776e7bdbe7259a</code></p>
+  <p>output <code>7e34ba267c47278bb4ae22f7a94890d132e1fbe755a53898d0fbb60d970364a0</code></p>
+</div>
+
+<div class="file">
+  <h3>The calendar-day function: <a href="scripts/vertaa_paivasaanto.py">script</a> and <a href="results/vertaa-paivasaanto.txt">output</a></h3>
+  <p>Compares the fixed day function with the E3–E6 rule over the 8,760 hours of 2026. The same check was run at 12:36 UTC, before the fixed run; this is a rewrite of it for publication. Run 2026-11-15 13:42 UTC.</p>
+  <p>script <code>59944d4a93707a2cf1f208dd913db2e7739316d77bf739095b6480447dede169</code></p>
+  <p>output <code>23593d6af26f1033fae03c1b95829519ae767838cc0efc164d71408bc1e6d3e3</code></p>
+</div>
+
 <h2>What the predictions say</h2>
 <p>A correction made after publication can act as a fingerprint of a measurement. If two published figures rest on the same meters, a correction to the metering data shows up in both on the same day and with the same size. E1 and E2 test this pilot result on new data from the existing capture of datasets 358 and 359. E3–E6 cover datasets 124, 193, 360, 361 and 362, whose capture started on 16 October 2026.</p>
-<p>All six are scored after 15 November 2026, for captures from 16 October to 14 November 2026. Every result will be reported, including the predictions that miss.</p>
-<p>Addendum 1 records a deviation: the first capture of the new datasets ran before the analysis script was written. A single capture cannot show a correction, so no deciding data had been seen. Addendum 2 replaces the E6 heading "same root by the publisher's description" with "same calculation formula", because the dataset pages describe the formula, not the measurements.</p>
+<p>All six were scored on 15 November 2026, for captures from 16 October to 14 November 2026. Every result is reported above, including the miss.</p>
+<p>Addendum 1 records a deviation: the first capture of the new datasets ran before the analysis script was written. A single capture cannot show a correction, so no deciding data had been seen. Addendum 2 replaces the E6 heading "same root by the publisher's description" with "same calculation formula", because the dataset pages describe the formula, not the measurements. Addendum 3 records the E1–E2 deviation described above.</p>
 
 <h2>How to check</h2>
 <p>Download a file and compute its sha256: <code>sha256sum</code> on Linux, <code>shasum -a 256</code> on macOS or <code>Get-FileHash</code> in Windows PowerShell. The e-mail timestamps can only be shown by the author. The commit that added these files to the public repository <a href="https://github.com/source-count/source-count.github.io">source-count/source-count.github.io</a> carries a time set by the author's own computer.</p>
 <p>The independent timestamps are the Internet Archive copies listed with each file, and a <a href="https://web.archive.org/web/20261016164053/https://source-count.github.io/preregistration/">copy of this page</a> (16:40:53 UTC). All were saved on 16 October 2026 between 16:40 and 16:44 UTC.</p>
-<p>For E3–E6 this is before the second capture of the new datasets on 17 October, so before any correction to those datasets existed. For E1–E2 it is not: the existing daily capture of datasets 358 and 359 last wrote to its file on 16 October at 16:06 UTC, so the first data that decides E1–E2 already existed when the archive copies were made. That data has not been read. The predictions themselves were written at 12:37 UTC and e-mailed at 12:41 UTC, before that capture.</p>
+<p>For E3–E6 this is before the second capture of the new datasets on 17 October, so before any correction to those datasets existed. For E1–E2 it is not: the existing daily capture of datasets 358 and 359 last wrote to its file on 16 October at 16:06 UTC, so the first data that decides E1–E2 already existed when the archive copies were made. That data was not read before scoring. The predictions themselves were written at 12:37 UTC and e-mailed at 12:41 UTC, before that capture.</p>
 <p>The archive serves the raw copies gzip-compressed; after decompression their sha256 values match the ones above.</p>
-<p>The files name the analysis scripts by their sha256. The scripts will be published with the results.</p>
+<p>The files name the analysis scripts by their sha256. The scripts, their outputs and the data are listed above; their sha256 values can be checked the same way, and data/README.txt shows how to rerun the scripts.</p>
 
-<footer>Source Count, by Joni Harju. Text prepared with AI assistance. The predictions concern open data from Fingrid and Fingrid Datahub Oy (data.fingrid.fi) under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
+<footer>Source Count, by Joni Harju. Text prepared with AI assistance. The predictions concern, and the data files contain, open data from Fingrid and Fingrid Datahub Oy (data.fingrid.fi) under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
 </main>
 </body>
 </html>

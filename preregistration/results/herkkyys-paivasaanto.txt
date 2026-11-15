@@ -1,0 +1,6 @@
+data sha256 da26243051a1a17a71bca258f8e871582146b0a799743268653d2a274b3f1078
+EU-kesäaikasääntö (käytetty): E1 osui (330/330, mediaani 1.0002) | E2 ei osunut (301/330 = 91.2 %, mediaani 0.1204)
+  keräysvälit, päivää: tapauksia {1: 90, 3: 60, 4: 60, 7: 60, 14: 60}
+UTC-vuorokausi: E1 osui (180/180, mediaani 1.0002) | E2 osui (160/180 = 88.9 %, mediaani 0.1072)
+aina UTC+3: E1 osui (329/330, mediaani 1.0003) | E2 ei osunut (299/330 = 90.6 %, mediaani 0.1146)
+aina UTC+2: E1 osui (330/330, mediaani 1.0003) | E2 ei osunut (298/330 = 90.3 %, mediaani 0.1231)
