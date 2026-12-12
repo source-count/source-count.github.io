@@ -1,0 +1,76 @@
+{
+ "tavallinen": {
+  "kohdepaivia": 20,
+  "esim": [
+   [
+    "2026-11-01",
+    "2026-11-04",
+    "2026-11-07"
+   ],
+   [
+    "2026-11-02",
+    "2026-11-05",
+    "2026-11-08"
+   ],
+   [
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-26"
+   ]
+  ],
+  "aineistot": {
+   "358": {
+    "rivit": 960,
+    "muuttunut_osuus": 1.0,
+    "suht_muutos_mediaani": 0.01402
+   },
+   "359": {
+    "rivit": 1440,
+    "muuttunut_osuus": 0.994,
+    "suht_muutos_mediaani": 0.01825
+   },
+   "360": {
+    "rivit": 6720,
+    "muuttunut_osuus": 1.0,
+    "suht_muutos_mediaani": 0.01174
+   }
+  }
+ },
+ "jumi": {
+  "kohdepaivia": 13,
+  "esim": [
+   [
+    "2026-11-24",
+    "2026-12-09",
+    "2026-12-12"
+   ],
+   [
+    "2026-11-25",
+    "2026-12-09",
+    "2026-12-12"
+   ],
+   [
+    "2026-12-06",
+    "2026-12-09",
+    "2026-12-12"
+   ]
+  ],
+  "aineistot": {
+   "358": {
+    "rivit": 624,
+    "muuttunut_osuus": 1.0,
+    "suht_muutos_mediaani": 9e-05
+   },
+   "359": {
+    "rivit": 936,
+    "muuttunut_osuus": 0.846,
+    "suht_muutos_mediaani": 0.00018
+   },
+   "360": {
+    "rivit": 4368,
+    "muuttunut_osuus": 0.998,
+    "suht_muutos_mediaani": 0.0001
+   }
+  }
+ }
+}
