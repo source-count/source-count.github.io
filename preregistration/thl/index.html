@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preregistration: infectious disease counts</title>
+<meta name="description" content="Six predictions on how the monthly case counts in Finland's open infectious disease statistics change after publication, registered on 14 December 2026 before the evaluation period began.">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --border: rgba(11,11,11,0.10);
+  --accent: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --border: rgba(255,255,255,0.10);
+    --accent: #3987e5;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --border: rgba(255,255,255,0.10);
+  --accent: #3987e5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+nav { font-size: 14px; margin-bottom: 16px; }
+a { color: var(--accent); }
+h1 { font-size: 32px; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 32px 0 8px; }
+.lead { color: var(--ink-2); font-size: 18px; margin: 0 0 24px; }
+.file { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 12px 0; }
+.file h3 { font-size: 17px; margin: 0 0 4px; }
+.file p { margin: 4px 0; color: var(--ink-2); font-size: 15px; }
+code { font: 13px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--border); }
+th { font-weight: 600; }
+td.verdict { font-weight: 600; white-space: nowrap; }
+td p { margin: 0 0 4px; }
+.detail { color: var(--ink-2); }
+footer { margin-top: 48px; color: var(--ink-2); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">Source Count</a> · <a href="../">First preregistration: revision fingerprints</a></nav>
+<h1>Preregistration: infectious disease counts after publication</h1>
+<p class="lead">Six predictions (T1–T6) on how the monthly case counts in Finland's open infectious disease statistics change after publication. Registered on 14 December 2026, before the first snapshot of the evaluation period. The prediction file is in Finnish and is published here byte for byte. The predictions will be scored after 31 January 2027.</p>
+
+<h2>The question</h2>
+<p>The question is the same as in the <a href="../">first preregistration</a>: how much do published figures change afterwards, and for how long? This time the source is not electricity data but the open statistics cube of the infectious disease register kept by the Finnish Institute for Health and Welfare (THL). A collector saves the cube once a day. The baseline is the snapshot of 14 December 2026, and the evaluation period covers the snapshots from 15 December 2026 to 31 January 2027.</p>
+
+<h2>What the predictions say</h2>
+<p>A summary. The exact definitions, thresholds and the conditions under which a prediction cannot be evaluated are in the Finnish file. If this summary and the file differ, the file applies.</p>
+<ul>
+  <li><strong>T1. Update rhythm.</strong> On at least 90 % of weekdays with a snapshot, the cube's update date is the same day (five days around Christmas, New Year and Epiphany are excluded). No snapshot in the period shows an update date on a Saturday or Sunday.</li>
+  <li><strong>T2. The previous month changes in almost every update.</strong> In at least 80 % of updates, at least one figure for the previous month changes.</li>
+  <li><strong>T3. Changes reach six months back, but rarely.</strong> At least one figure for a month six or more months back changes during the period, but in fewer than 30 % of updates.</li>
+  <li><strong>T4. Direction.</strong> For months one to two back, at least 90 % of changes are increases. For months three or more back, at least 20 % of changes are decreases.</li>
+  <li><strong>T5. The size of November.</strong> The November 2026 total grows by at least 0.5 % and at most 5 % from the baseline to the last snapshot of the period.</li>
+  <li><strong>T6. A national change shows in the regional total.</strong> For influenza, RSV, coronavirus, chlamydia and campylobacter: when a national monthly figure one or more months back changes, the "all areas" total of the regional breakdown changes by the same amount in the same update in at least 95 % of cases.</li>
+</ul>
+<p>Before registration, the text and the script were checked in three review rounds by an AI reviewer. The file lists, under "Versiot", every rule that changed during review, and states what had been seen of the data before registration.</p>
+
+<h2>Files</h2>
+<div class="file">
+  <h3><a href="ENNUSTEET.md">ENNUSTEET.md</a>: the predictions</h3>
+  <p>sha256 <code>c0388adc2c394961a5f59a74f199a972ad1fcf55025bdf153566172c8e97b30a</code></p>
+  <p>Internet Archive copies: <a href="https://web.archive.org/web/20261214130025/https://source-count.github.io/preregistration/thl/ENNUSTEET.md">2026-12-14 13:00:25 UTC</a> (this site) and <a href="https://web.archive.org/web/20261214125838/https://raw.githubusercontent.com/source-count/source-count.github.io/dd6ecd69f70286110c61ebdf836879ef30afb110/preregistration/thl/ENNUSTEET.md">12:58:38 UTC</a> (the file in commit dd6ecd6)</p>
+</div>
+
+<div class="file">
+  <h3><a href="analyysi/thl_analyysi.py">analyysi/thl_analyysi.py</a>: registered scoring script</h3>
+  <p>sha256 <code>a2f06446114e2865d9f406b82fbb67231f8036dc870c63c944c6a1b8eeb8d86d</code>, recorded in ENNUSTEET.md</p>
+  <p>Internet Archive copy: <a href="https://web.archive.org/web/20261214125844/https://raw.githubusercontent.com/source-count/source-count.github.io/dd6ecd69f70286110c61ebdf836879ef30afb110/preregistration/thl/analyysi/thl_analyysi.py">2026-12-14 12:58:44 UTC</a></p>
+</div>
+
+<div class="file">
+  <h3><a href="analyysi/tests/test_thl_analyysi.py">test_thl_analyysi.py</a> and <a href="analyysi/tests/mutaatiot.py">mutaatiot.py</a>: tests and mutation checks</h3>
+  <p>sha256 <code>737d1a518348d60eee725516d8982670dd2962b5ae62fa283d21401620424ae9</code> and <code>e225dbd59dd51cc09aa9aaf68c56c19b00171953ed1a1b3cfca72d01d7c8183c</code>. The tests use synthetic data only. On 14 December the tests passed 56 of 56 and the mutation checks caught 80 of 80 mutants.</p>
+  <p>Internet Archive copies: <a href="https://web.archive.org/web/20261214125851/https://raw.githubusercontent.com/source-count/source-count.github.io/dd6ecd69f70286110c61ebdf836879ef30afb110/preregistration/thl/analyysi/tests/test_thl_analyysi.py">12:58:51 UTC</a> and <a href="https://web.archive.org/web/20261214125913/https://raw.githubusercontent.com/source-count/source-count.github.io/dd6ecd69f70286110c61ebdf836879ef30afb110/preregistration/thl/analyysi/tests/mutaatiot.py">12:59:13 UTC</a></p>
+</div>
+
+<h2>How to check</h2>
+<p>Download a file and compute its sha256: <code>sha256sum</code> on Linux, <code>shasum -a 256</code> on macOS or <code>Get-FileHash</code> in Windows PowerShell. The archive serves the raw copies gzip-compressed; after decompression their sha256 values match the ones above.</p>
+<p>ENNUSTEET.md says when the registration holds: the file must have been pushed to the main branch of <a href="https://github.com/source-count/source-count.github.io">source-count/source-count.github.io</a> before 2026-12-15 10:45:00 UTC, when the first snapshot of the period is due. The time of the commit itself is set by the author's computer. The independent timestamps are the Internet Archive copies above, saved on 14 December 2026 between 12:58 and 13:00 UTC.</p>
+<p>No snapshot data is published yet. Scoring is due after 31 January 2027.</p>
+
+<footer>Source Count, by Joni Harju. Text prepared with AI assistance. The predictions concern open data from the Finnish Institute for Health and Welfare (THL), infectious disease register, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
+</main>
+</body>
+</html>
