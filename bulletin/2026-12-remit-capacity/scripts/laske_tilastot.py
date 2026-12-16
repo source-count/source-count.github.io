@@ -2,7 +2,9 @@
 
 Aja:  python -B laske_tilastot.py <kanta.sqlite> <remit-source-check summary.json> <otostiedosto.json>
 
-Kirjoittaa tilastot.json samaan kansioon. Tiedostossa on vain lukumääriä, osuuksia ja
+Kirjoittaa tilastot.json samaan kansioon (julkaistussa kansiossa se on data/tilastot.json). Kanta
+ei ole julkinen, joten tätä skriptiä ei voi ajaa julkisesta aineistosta; tee_sivu.py ja
+tarkista_sivu.py voi. Tiedostossa on vain lukumääriä, osuuksia ja
 kuukausia: ei osallistujia, yksiköitä, kapasiteetteja, mittausarvoja eikä objektien
 tunnisteita. Kannan aggregaattinäkymä remit_b1610_check_export on Elexonin datan
 vientiraja; muut luvut lasketaan kannan omista ratkaisuobjekteista ja tarkistetaan
@@ -78,7 +80,7 @@ publication_months = collections.Counter()
 for oid, body in db.execute("SELECT id, body FROM epistemic_object WHERE kind = 'remit_revision'"):
     rev = json.loads(body)
     revisions[oid] = rev
-    series[rev["mrid"]].append(rev["revision_number"])
+    series[rev["mrid"]].append(rev["source_publish_time_utc"])
     publication_months[rev["source_publish_time_utc"][:7]] += 1
 
 resolutions = [json.loads(b) for (b,) in db.execute(
@@ -91,11 +93,27 @@ def revision_of(res):
     return revisions["remit:" + res["question"].split(":")[1]]
 
 
+def published_later(res):
+    """Onko kannassa saman ilmoituksen (mrid) revisio, joka julkaistiin myöhemmin? Julkaisuaika,
+    ei revisionumero: voimassaolo päättyy seuraavan revision julkaisuun."""
+    rev = revision_of(res)
+    return any(t > rev["source_publish_time_utc"] for t in series[rev["mrid"]])
+
+
+def obj(oid):
+    row = db.execute("SELECT body FROM epistemic_object WHERE id = ?", (oid,)).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+def kw(prop):
+    return prop["args"]["value"]["point"] if prop and isinstance(prop["args"].get("value"), dict) else None
+
+
 shape, later, kind = {}, {}, collections.Counter()
 for st in ("final", "provisional"):
     for outcome in ("exceeded", "within"):
         sel = [r for r in resolutions if r["resolved_option"] == outcome and stage(r.get("settlement_run_type")) == st]
-        has_later = sum(1 for r in sel if max(series[revision_of(r)["mrid"]]) > revision_of(r)["revision_number"])
+        has_later = sum(1 for r in sel if published_later(r))
         later[f"{st} {outcome}"] = {"claims": len(sel), "later_revision_in_ledger": has_later,
                                     "share": round(has_later / len(sel), 4) if sel else None}
         if outcome == "exceeded":
@@ -115,6 +133,42 @@ for r in resolutions:
         notices[f"{st} observed"].add(mrid)
 distinct_notices = {k: len(v) for k, v in sorted(notices.items())}
 
+# --- viisi satunnaista lopullisen datan ylitystä: luettiin käsin 16.12., ja luokat annetaan tässä
+# säännöillä, jotka toistavat käsin luennan. Arvonta: siemen ja järjestys alla (hand_check).
+SEED = "remit-bulletin|hand-check|rf-df-exceeded|2026-12-16"
+pool = sorted((r for r in resolutions if r["resolved_option"] == "exceeded" and stage(r.get("settlement_run_type")) == "final"),
+              key=lambda r: hashlib.sha256((SEED + "|" + r["id"]).encode()).hexdigest())
+drawn = pool[:5]
+categories, planned, same_unit = collections.Counter(), 0, 0
+for r in drawn:
+    rev_id, part = r["question"].split(":")[1], r["question"].split(":")[2]
+    claim = obj(f"remit-prop:{rev_id}:{part}")
+    normal = kw(obj(f"remit-prop:{rev_id}:normal"))
+    metered = obj(r["basis"][0])
+    planned += revision_of(r).get("unavailability_type") == "Planned"
+    same_unit += claim["args"]["unit"] == metered["args"]["unit"]
+    if published_later(r):
+        categories["timing"] += 1                       # ylitys ennen kuin myöhempi revisio julkaistiin
+    elif r["exceeding_periods"] == 1:
+        categories["single_half_hour"] += 1
+    elif normal and kw(metered) >= 0.9 * normal:
+        categories["full_output_no_later_revision"] += 1  # >= 90 % normaalista kapasiteetista
+    else:
+        categories["other"] += 1
+hand_check = {"pool": len(pool), "drawn": len(drawn), "seed": SEED,
+              "order": "sha256(seed + '|' + resolution id), ascending",
+              "planned": planned, "metered_unit_is_notice_unit": same_unit,
+              "categories": dict(sorted(categories.items())),
+              "rules": {"timing": "a revision of the same notice was published later (the exceedance came before it)",
+                        "single_half_hour": "otherwise, exactly one half hour above",
+                        "full_output_no_later_revision": "otherwise, highest half-hour output at least 90 % of normal capacity",
+                        "other": "anything else"}}
+
+method = obj(METHOD)["check_rules"]
+check_rules = {"absolute_tolerance_kw": method["absolute_tolerance_kw"],
+               "relative_tolerance": method["relative_tolerance"],
+               "periods": method["periods"], "profile_period_capacity": method["profile_period_capacity"]}
+
 b1610 = db.execute("SELECT count(*), min(json_extract(body, '$.settlement_date')), max(json_extract(body, '$.settlement_date')) "
                    "FROM epistemic_object WHERE kind = 'b1610_day'").fetchone()
 
@@ -122,6 +176,11 @@ b1610 = db.execute("SELECT count(*), min(json_extract(body, '$.settlement_date')
 faith = json.load(open(FAITH, encoding="utf-8"))
 sample = json.load(open(SAMPLE, encoding="utf-8"))
 lo, hi = clopper_pearson(faith["faithful"], faith["audited"])
+# otoskehys: kaikki remit-as:-väitteet otoksen commitiin asti, osittain (available, normal, ...)
+parts = collections.Counter(oid.rsplit(":", 1)[-1] for (oid,) in db.execute(
+    "SELECT id FROM epistemic_object WHERE kind = 'assertion' AND commit_seq <= ? AND substr(id, 1, 9) = 'remit-as:'",
+    (sample["as_of_commit"],)))
+assert sum(parts.values()) == sample["inventory"]
 
 out = {
     "tool": "bulletin-remit-20261216/laske_tilastot.py",
@@ -140,12 +199,17 @@ out = {
                      "unauditable": sum(faith["unauditable"].values()) if faith["unauditable"] else 0,
                      "interval_95": [round(lo, 4), round(hi, 4)], "checked_at": faith["checked_at"],
                      "summary_sha256": sha256_file(FAITH), "sample_sha256": sha256_file(SAMPLE)},
-    "hand_check": {"pool": shape["final"]["claims"], "drawn": 5,
-                   "seed": "remit-bulletin|hand-check|rf-df-exceeded|2026-12-16",
-                   "order": "sha256(seed + '|' + resolution id), ascending"},
+    "hand_check": hand_check, "check_rules": check_rules,
+    "statement_parts_in_inventory": dict(sorted(parts.items())),
 }
-# näkymä ja objektit kertovat saman
+# näkymä ja objektit kertovat saman, myös vaiheittain ja tuloksittain
 assert sum(view.values()) == len(resolutions) == len(questions) == len(checked_revisions)
+assert all(r.get("settlement_run_type") in FINAL + PROVISIONAL + (None,) for r in resolutions)
+from_view = collections.Counter()
+for (run, outcome, month, retro), n in view.items():
+    from_view[(stage(run), outcome)] += n
+assert from_view == collections.Counter((stage(r.get("settlement_run_type")), r["resolved_option"]) for r in resolutions)
+assert hand_check["pool"] == by_stage["final"]["exceeded"]
 for st in ("final", "provisional"):
     for outcome in ("exceeded", "within"):
         assert later[f"{st} {outcome}"]["claims"] == by_stage[st][outcome]

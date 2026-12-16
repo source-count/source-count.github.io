@@ -196,6 +196,12 @@
   "provisional Unplanned within": 345
  },
  "check_method": "remit_b1610_capacity_check@1.0",
+ "check_rules": {
+  "absolute_tolerance_kw": 1000,
+  "periods": "whole_half_hours_in_force",
+  "profile_period_capacity": "highest_overlapping_step_whole_period_covered",
+  "relative_tolerance": "0.02"
+ },
  "checked_revisions": 1436,
  "database_sha256": "6942be722ea48b95fc42bdf1a4033e8c43b82a7a0ea3cb096110e166fe7186f0",
  "distinct_notices": {
@@ -238,16 +244,29 @@
   "unauditable": 0
  },
  "hand_check": {
+  "categories": {
+   "full_output_no_later_revision": 2,
+   "single_half_hour": 1,
+   "timing": 2
+  },
   "drawn": 5,
+  "metered_unit_is_notice_unit": 5,
   "order": "sha256(seed + '|' + resolution id), ascending",
+  "planned": 5,
   "pool": 34,
+  "rules": {
+   "full_output_no_later_revision": "otherwise, highest half-hour output at least 90 % of normal capacity",
+   "other": "anything else",
+   "single_half_hour": "otherwise, exactly one half hour above",
+   "timing": "a revision of the same notice was published later (the exceedance came before it)"
+  },
   "seed": "remit-bulletin|hand-check|rf-df-exceeded|2026-12-16"
  },
  "later_revision": {
   "final exceeded": {
    "claims": 34,
-   "later_revision_in_ledger": 10,
-   "share": 0.2941
+   "later_revision_in_ledger": 9,
+   "share": 0.2647
   },
   "final within": {
    "claims": 209,
@@ -256,13 +275,13 @@
   },
   "provisional exceeded": {
    "claims": 155,
-   "later_revision_in_ledger": 55,
-   "share": 0.3548
+   "later_revision_in_ledger": 50,
+   "share": 0.3226
   },
   "provisional within": {
    "claims": 697,
-   "later_revision_in_ledger": 346,
-   "share": 0.4964
+   "later_revision_in_ledger": 338,
+   "share": 0.4849
   }
  },
  "questions": 1436,
@@ -315,6 +334,13 @@
    "not_observable": 0,
    "within": 162
   }
+ },
+ "statement_parts_in_inventory": {
+  "available": 1985,
+  "normal": 1985,
+  "profile": 591,
+  "type": 1985,
+  "unavailable": 1985
  },
  "tool": "bulletin-remit-20261216/laske_tilastot.py"
 }

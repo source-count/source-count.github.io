@@ -81,22 +81,23 @@ code { font-size: 13px; overflow-wrap: anywhere; }
 <p class="sub">Great Britain REMIT outage notices checked against the units' metered output (Elexon B1610). Bulletin, ledger as of 16 December 2026.</p>
 <p class="byline">By Joni Harju. Text prepared with AI assistance.</p>
 
-<p>When a power station in Great Britain is unavailable or derated, its operator publishes a REMIT notice that states how much capacity the unit has available. We checked 1,436 such statements against the unit's metered output. In final settlement data, metered output went above the declared capacity, plus a margin, in at least one half hour for 34 of 243 notice revisions (14.0 %). This does not mean that those notices were wrong. Of five such cases that we read by hand, two were timing: the unit was running before its notice was updated or withdrawn. In two, the unit ran at or near full output while the notice in our records still declared a restriction, and one was a single half hour.</p>
+<p>When a power station in Great Britain is unavailable or derated, its operator publishes a REMIT notice that states how much capacity the unit has available. We checked 1,436 such statements against the unit's metered output, and 1,095 of them had metered data for their time. In final settlement data, metered output went above the declared capacity, plus a margin, in at least one half hour for 34 of 243 notice revisions (14.0 %). This does not mean that those notices were wrong. Of five such cases that we read by hand, two were timing: the unit was running before its notice was updated or withdrawn. In two, the unit ran at or near full output while the notice in our records still declared a restriction, and one was a single half hour.</p>
 
 <div class="tiles">
   <div class="tile"><div class="label">Final settlement data: output above the declared capacity</div><div class="value">34 of 243</div></div>
   <div class="tile"><div class="label">Provisional settlement data, a later period</div><div class="value">155 of 852</div></div>
   <div class="tile"><div class="label">No metered data for the unit and time</div><div class="value">341</div></div>
-  <div class="tile"><div class="label">Sampled notice fields that matched Elexon's own message</div><div class="value">40 of 40</div></div>
+  <div class="tile"><div class="label">Sampled notice statements that matched Elexon's own message</div><div class="value">40 of 40</div></div>
 </div>
+<p class="caption">The first two figures cover different periods. Do not compare them with each other.</p>
 
 <h2>1. What we checked</h2>
 <ul>
   <li>Our ledger holds 2,098 revisions of REMIT outage notices, published in September 2023, March 2025 and March and May–September 2026. They come from our own capture of Elexon's REMIT data. They are not every notice for Great Britain in those months.</li>
   <li>For each revision that states a unit's available capacity or an outage profile, we asked one question: did the unit's metered output go above that capacity while the revision was in force? 1,436 revisions had such a statement.</li>
   <li>A notice can be revised several times, and each revision states the capacity anew. We check each revision on its own. In final settlement data, the 243 checked revisions belong to 179 notices, and the 34 exceedances to 29 notices.</li>
-  <li>A revision is in force from its event start or its own publication, whichever is later, until its event ends, the next revision of the same notice is published, or our records end. A revision published at or after the end of its event is checked over its own event window.</li>
-  <li>"Above" means that the average output in a whole half hour was more than the declared capacity plus 1 MW or 2 %, whichever is larger. Average output is twice the metered volume of the half hour.</li>
+  <li>A revision is in force from its event start or its own publication, whichever is later, until its event ends, a revision of the same notice is published after it, or our records end. A revision published at or after the end of its event is checked over its own event window. Only whole half hours inside that time are compared.</li>
+  <li>"Above" means that the average output in a whole half hour was more than the declared capacity plus 1 MW or 2 %, whichever is larger. Average output is twice the metered volume of the half hour. For an outage profile, each half hour is compared with the highest step of the profile that overlaps it.</li>
   <li>Settlement runs II, SF, R1, R2 and R3 are provisional and can still change. RF and DF are final. Each checked revision has a result from exactly one run, the one in our metered data for its days, so no revision is counted twice.</li>
 </ul>
 
@@ -116,31 +117,31 @@ code { font-size: 13px; overflow-wrap: anywhere; }
   <thead><tr><th>Month (UTC)</th><th>Data</th><th>Above</th><th>Within</th><th>No metered data</th></tr></thead>
   <tbody><tr><td>2023-09</td><td>final</td><td>14</td><td>114</td><td>0</td></tr><tr><td>2023-09</td><td>no metered data</td><td>0</td><td>0</td><td>32</td></tr><tr><td>2025-02</td><td>final</td><td>0</td><td>2</td><td>0</td></tr><tr><td>2025-03</td><td>final</td><td>17</td><td>90</td><td>0</td></tr><tr><td>2025-03</td><td>no metered data</td><td>0</td><td>0</td><td>23</td></tr><tr><td>2025-04</td><td>final</td><td>2</td><td>3</td><td>0</td></tr><tr><td>2025-05</td><td>final</td><td>1</td><td>0</td><td>0</td></tr><tr><td>2026-02</td><td>provisional</td><td>2</td><td>4</td><td>0</td></tr><tr><td>2026-03</td><td>no metered data</td><td>0</td><td>0</td><td>42</td></tr><tr><td>2026-03</td><td>provisional</td><td>32</td><td>76</td><td>0</td></tr><tr><td>2026-05</td><td>no metered data</td><td>0</td><td>0</td><td>2</td></tr><tr><td>2026-05</td><td>provisional</td><td>4</td><td>27</td><td>0</td></tr><tr><td>2026-06</td><td>no metered data</td><td>0</td><td>0</td><td>2</td></tr><tr><td>2026-06</td><td>provisional</td><td>0</td><td>4</td><td>0</td></tr><tr><td>2026-07</td><td>no metered data</td><td>0</td><td>0</td><td>36</td></tr><tr><td>2026-07</td><td>provisional</td><td>21</td><td>128</td><td>0</td></tr><tr><td>2026-08</td><td>no metered data</td><td>0</td><td>0</td><td>200</td></tr><tr><td>2026-08</td><td>provisional</td><td>74</td><td>434</td><td>0</td></tr><tr><td>2026-09</td><td>no metered data</td><td>0</td><td>0</td><td>4</td></tr><tr><td>2026-09</td><td>provisional</td><td>22</td><td>24</td><td>0</td></tr></tbody></table></div></details>
 </div>
-<p>In final data, planned outages were above their declared capacity in 23 of 154 cases (14.9 %) and unplanned outages in 11 of 89 (12.4 %).</p>
+<p>In final data, metered output was above the declared capacity in 23 of 154 revisions of planned outages (14.9 %) and in 11 of 89 revisions of unplanned outages (12.4 %).</p>
 
 <h2>3. What an exceedance looked like</h2>
 <ul>
   <li>Of the 34 final-data exceedances, 13 were above the declared capacity in only one half hour, and 9 in every half hour the revision was in force. The median exceedance covered 25 % of the half hours.</li>
-  <li>We drew five of the 34 at random and read them by hand. All five were planned outages, and in all five the metered unit was the unit named in the notice. We saw no sign of a unit mix-up or a metering error.
+  <li>We drew five of the 34 at random and read them by hand. In all five the outage was planned, and in all five the metered unit was the unit named in the notice. We saw no sign of a unit mix-up or a metering error. The categories below follow written rules that match our reading. The rules are in <a href="scripts/laske_tilastot.py">laske_tilastot.py</a>.
     <ul>
-      <li>In two, the unit was producing before its notice was updated or withdrawn. The later revision is in our records.</li>
-      <li>In two, the unit ran at or near full output during a declared outage or derating, and our records hold no later revision of the notice.</li>
-      <li>In one, output was above the declared capacity in a single half hour of an outage that lasted several days.</li>
+      <li>In two, the unit was producing before its notice was updated or withdrawn. The later revision is in our records.</li><li>In two, the unit ran at or near full output during a declared outage or derating, and our records hold no later revision of the notice.</li><li>In one, output was above the declared capacity in a single half hour.</li>
     </ul>
   </li>
-  <li>Our records may lack a later revision that our capture did not receive. If they did, the check would treat the earlier revision as still in force. In final data, 10 of 34 exceedances (29 %) have a later revision in our records, against 69 of 209 (33 %) of the revisions that stayed within. The difference is small, and it does not settle whether missing revisions explain some exceedances.</li>
+  <li>Our records may lack a later revision that our capture did not receive. If they did, the check would treat the earlier revision as still in force. In final data, 9 of 34 exceedances (26 %) have a revision of the same notice published after them in our records, against 69 of 209 (33 %) of the revisions that stayed within. The difference does not settle whether missing revisions explain some exceedances.</li>
 </ul>
 
-<h2>4. Why it matters</h2>
-<p>REMIT notices are how the market learns which plants are available. When metered output is above the declared capacity, the published picture of available capacity was, for that half hour, lower than what the unit delivered. The notices are the operators' own statements, and the metered data is settlement data. This bulletin compares the two. It does not judge either.</p>
+<h2>4. Why compare the two</h2>
+<p>REMIT notices are how the market learns which plants are available. When metered output is above the declared capacity, the notice's stated available capacity was, for that half hour, lower than the unit's average metered output. The notices are the operators' own statements, and the metered data is settlement data. We do not assess here whether the two figures are meant to be comparable in every respect. This bulletin compares them and does not judge either.</p>
 
 <h2>5. Is our copy of the notices right?</h2>
-<p>We drew 40 statements at random from all 8,531 in our ledger and compared each one, field by field, with Elexon's own message, fetched again on 16 December 2026. All 40 matched. The 95 % interval for the share that match is 0.912 to 1 (Clopper–Pearson). This measures how accurately we copied the notices, not how many notices we have.</p>
+<p>Our ledger splits each notice revision into separate statements: its available capacity, unavailable capacity, normal capacity, outage type and outage profile. We drew 40 of all 8,531 such statements at random and compared each one, field by field, with Elexon's own message, fetched again on 16 December 2026. All 40 matched. The 95 % interval for the share that match is 0.912 to 1 (Clopper–Pearson). This measures how accurately we copied the notices, not how many notices we have.</p>
 
 <h2>6. Limits</h2>
 <ul>
   <li>An exceedance is not a finding that a notice was wrong. The check does not look at causes.</li>
+  <li>Declared available capacity and metered output are different quantities. The check treats the declared value as a ceiling on the average output in a whole half hour. Half hours only partly inside the time a revision was in force are not compared.</li>
   <li>The final and provisional figures cover different periods. The gap between 14.0 % and 18.2 % does not show that provisional data overstates anything.</li>
+  <li>Metered values can change between settlement runs. Each result uses the one run in our data.</li>
   <li>We hold only the notices our capture collected, in the months listed above. We have not measured what share of all notices for Great Britain that is.</li>
   <li>Five cases read by hand is a small sample.</li>
   <li>For 341 statements there was no metered data for the unit and time. They are not in the shares.</li>
@@ -149,8 +150,9 @@ code { font-size: 13px; overflow-wrap: anywhere; }
 <h2>7. How this was measured</h2>
 <ul>
   <li>REMIT notices and B1610 metered volumes come from Elexon's Insights Solution API. Our ledger keeps each notice revision and each unit's metered day (3,115 unit-days, 2023-09-10 to 2026-09-16) and writes one result per checked revision.</li>
-  <li>This page publishes counts and shares from the ledger, and a summary of the five cases read by hand. It publishes no notice text, capacity, metered value, unit or market participant.</li>
-  <li><a href="scripts/laske_tilastot.py">laske_tilastot.py</a> reads the ledger database and writes <a href="data/tilastot.json">tilastot.json</a>. <a href="scripts/tee_sivu.py">tee_sivu.py</a> builds this page from it (comments in Finnish). The database is not public. Its SHA-256 is in tilastot.json.</li>
+  <li>This page publishes counts and shares from the ledger, and the categories of the five cases read by hand. It publishes no notice text, capacity, metered value, unit or market participant.</li>
+  <li><a href="scripts/laske_tilastot.py">laske_tilastot.py</a> reads the ledger database and writes <a href="data/tilastot.json">tilastot.json</a>. The database is not public, so this step cannot be rerun from public data. Its SHA-256 is in tilastot.json.</li>
+  <li><a href="scripts/tee_sivu.py">tee_sivu.py</a> builds this page from tilastot.json. <a href="scripts/tarkista_sivu.py">tarkista_sivu.py</a> then reads the finished page and checks every figure and table cell on it against tilastot.json. Both can be rerun from this folder. The comments are in Finnish.</li>
 </ul>
 
 <p class="byline">Contains BMRS data © Elexon Limited copyright and database right 2026. Licence: <a href="https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/">BMRS Data Licence</a>. Elexon has not reviewed or endorsed this bulletin. Changes: notices and metered volumes were compared by the author, and only counts and shares are published.</p>
