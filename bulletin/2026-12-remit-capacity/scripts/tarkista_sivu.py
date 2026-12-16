@@ -8,15 +8,23 @@ Tarkistukset:
   1. jokainen odotettu lause on sivulla sellaisenaan, myös varaumat ja lähdemerkintä;
   2. kolmen taulukon jokainen solu on odotettu, oikeassa järjestyksessä;
   3. sivulla ei ole yhtään lukua, jota odotetut lauseet ja taulukot eivät tuota;
-  4. sivulla ei ole sanoja, jotka väittäisivät ilmoitusta vääräksi (sallitut kieltolauseet pois);
-  5. etusivun kortti (ja etusivulla lähdemerkintä ja lisenssilinkki).
+  4. sivulla ja kortissa ei ole sanoja, jotka väittäisivät ilmoitusta vääräksi (sallitut kieltolauseet pois);
+  5. etusivun kortti (ja etusivulla lähdemerkintä ja lisenssilinkki);
+  6. sivun ja kortin sanamuoto on tarkalleen katselmoitu: näkyvä teksti, jossa jokainen numero on
+     korvattu merkillä #, on RUNKO_SHA256:n mukainen. Lisätty, poistettu tai muutettu sana pysäyttää,
+     myös lukusana. Luvut tarkistetaan kohdissa 1–3 tilastoja vasten;
+  7. sivulla ei ole HTML-kommentteja eikä skriptejä (niihin voisi jäädä tunniste).
+
+Kun sanamuotoa muutetaan tarkoituksella, katso uusi runko komennolla
+  python -B tarkista_sivu.py --runko <tiedotteen index.html> <etusivun index.html tai kortti>
+ja päivitä RUNKO_SHA256 vasta, kun runko on luettu.
 
 Tarkistus ei voi huomata virhettä, joka on jo tilastot.json-tiedostossa ja on sisäisesti
 johdonmukainen. Sen tarkistaa laske_tilastot.py kannasta, joka ei ole julkinen.
 
 Aja:  python -B tarkista_sivu.py <tiedotteen index.html> <etusivun index.html tai kortti> <tilastot.json>
 """
-import json, re, sys
+import hashlib, json, re, sys
 from html.parser import HTMLParser
 
 LICENCE = "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/"
@@ -34,7 +42,12 @@ ALLOWED_SENTENCES = ["this does not mean that those notices were wrong.",
                      "we saw no sign of a unit mix-up or a metering error."]
 FORBIDDEN = ["wrong", "understat", "overstat", "underreport", "under-report", "misreport", "inaccura", "incorrect",
              "false", "mislead", "breach", "violat", "fail", "should have", "complian", "regulator", "discrepanc",
-             "error", "delivered", "erroneous"]
+             "error", "delivered", "erroneous", "misdeclar", "mis-declar", "truth", "untrue", "lower figure",
+             "underestimat", "overestimat", "fault", "blame", "should not have", "ought to"]
+# katselmoidun sanamuodon tiivisteet (kohta 6); päivitä vain --runko-tulosteen lukemisen jälkeen
+RUNKO_SHA256 = {"page": "c5d1fd5dec24db2657bd74079ff53548b256ab77950829708d26b36137167691",
+               "card": "84a2f61fdbe408d72f8d87acd52fa7ca9c3d54cea4615c5f26b5f8be3c309d88"}
+CARD_START = '<a class="item" href="bulletin/2026-12-remit-capacity/">'
 MARKER = {"timing": "was producing before its notice", "full_output_no_later_revision": "near full output",
           "single_half_hour": "in a single half hour"}
 NUMBER = re.compile(r"(?<![\w.,])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?")
@@ -47,11 +60,16 @@ class Page(HTMLParser):
         self.where = []
         self.body, self.title, self.h1 = [], [], []
         self.tables, self.row, self.cell, self.links = [], None, None, []
+        self.comments, self.scripts = [], 0
+
+    def handle_comment(self, data):
+        self.comments.append(data)
 
     def handle_starttag(self, tag, attrs):
         self.where.append(tag)
         if tag in ("style", "script"):
             self.skip += 1
+            self.scripts += tag == "script"
         if tag in BLOCK:
             self.body.append(" ")
         if tag == "table":
@@ -90,10 +108,26 @@ class Page(HTMLParser):
             self.cell.append(d)
 
 
-def read(path):
+def read(path=None, raw=None):
     p = Page()
-    p.feed(open(path, encoding="utf-8").read())
+    p.feed(raw if raw is not None else open(path, encoding="utf-8").read())
     return p, " ".join("".join(p.body).split())
+
+
+def card_fragment(raw):
+    """Etusivulta vain tämän tiedotteen kortti; korttitiedostosta koko tiedosto."""
+    if "<html" not in raw:
+        return raw
+    a = raw.index(CARD_START)
+    return raw[a:raw.index("</a>", a) + len("</a>")]
+
+
+def runko(text):
+    return NUMBER.sub("#", text)
+
+
+def runko_sha(text):
+    return hashlib.sha256(runko(text).encode("utf-8")).hexdigest()
 
 
 def tarkista(page_path, card_path, stats_path):
@@ -183,7 +217,9 @@ def tarkista(page_path, card_path, stats_path):
         "until its event ends, a revision of the same notice is published after it, or our records end.",
         "Only whole half hours inside that time are compared.",
         f"more than the declared capacity plus {mw:g} MW or {rel:g} %, whichever is larger.",
-        "each half hour is compared with the highest step of the profile that overlaps it.",
+        "each half hour is compared with the highest step of the profile that overlaps it, and only if the profile covers the whole half hour.",
+        "The categories below follow written rules, listed in laske_tilastot.py.",
+        "Five cases read by hand is a small sample.",
         "RF and DF are final.",
         f"The final results are for notices in force in {month_list(final_months)}.",
         f"The provisional results are for notices in force in {month_list(prov_months)}.",
@@ -270,37 +306,59 @@ def tarkista(page_path, card_path, stats_path):
         if x not in made:
             problems.append(f"luku {x} ei tule tilastoista")
 
-    # ei sanoja, jotka väittäisivät ilmoitusta vääräksi
-    low = text.lower()
-    for s in ALLOWED_SENTENCES:
-        low = low.replace(s, " ")
-    for w in FORBIDDEN:
-        if w in low:
-            i = low.index(w)
-            problems.append(f"kielletty sana {w!r}: …{low[max(0, i - 50):i + 50]}…")
+    # ei sanoja, jotka väittäisivät ilmoitusta vääräksi: sivu ja kortti
+    raw = open(card_path, encoding="utf-8").read()
+    frag, ftext = read(raw=card_fragment(raw))
+    for where, body in (("sivu", text), ("kortti", ftext)):
+        low = body.lower()
+        for s in ALLOWED_SENTENCES:
+            low = low.replace(s, " ")
+        for w in FORBIDDEN:
+            if w in low:
+                i = low.index(w)
+                problems.append(f"{where}: kielletty sana {w!r}: …{low[max(0, i - 50):i + 50]}…")
+
+    # katselmoitu sanamuoto, kommentit ja skriptit
+    for where, body, parsed in (("page", text, page), ("card", ftext, frag)):
+        if runko_sha(body) != RUNKO_SHA256[where]:
+            problems.append(f"{where}: sanamuoto poikkeaa katselmoidusta rungosta (aja --runko ja lue ero)")
+    card_all, _ = read(card_path)
+    for where, parsed in (("sivu", page), ("etusivu/kortti", card_all)):
+        if parsed.comments:
+            problems.append(f"{where}: HTML-kommentti: {parsed.comments[0][:60]!r}")
+        if parsed.scripts:
+            problems.append(f"{where}: skripti")
 
     # lähdemerkinnän linkki
     if LICENCE not in page.links:
         problems.append("tiedotteelta puuttuu lisenssilinkki")
 
     # etusivun kortti (ja etusivu, jos annettiin koko etusivu)
-    raw = open(card_path, encoding="utf-8").read()
-    card, ctext = read(card_path)
-    if title not in ctext:
+    if title not in ftext:
         problems.append("etusivun kortin otsikko ei ole odotettu")
-    if f"for {share(fe, fn)} of checked notice revisions." not in ctext:
+    if f"for {share(fe, fn)} of checked notice revisions." not in ftext:
         problems.append("etusivun kortin osuus ei ole odotettu")
-    if "bulletin/2026-12-remit-capacity/" not in card.links:
+    if "bulletin/2026-12-remit-capacity/" not in frag.links:
         problems.append("etusivun kortti ei linkitä tiedotteeseen")
+    for x in NUMBER.findall(ftext):
+        if x not in made:
+            problems.append(f"kortti: luku {x} ei tule tilastoista")
     if "<html" in raw:
-        if ATTRIBUTION + year not in ctext:
+        _, alltext = read(raw=raw)
+        if ATTRIBUTION + year not in alltext:
             problems.append("etusivulta puuttuu BMRS-lähdemerkintä")
-        if LICENCE not in card.links:
+        if LICENCE not in card_all.links:
             problems.append("etusivulta puuttuu BMRS-lisenssin linkki")
     return problems
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--runko":
+        _, ptext = read(sys.argv[2])
+        _, ctext = read(raw=card_fragment(open(sys.argv[3], encoding="utf-8").read()))
+        for name, body in (("page", ptext), ("card", ctext)):
+            print(f"--- {name} {runko_sha(body)}\n" + re.sub(r"(?<=[.:]) (?=[A-Z0-9#\"(])", "\n", runko(body)) + "\n")
+        sys.exit(0)
     found = tarkista(*sys.argv[1:4])
     for p in found:
         print("VIRHE:", p)

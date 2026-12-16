@@ -255,10 +255,10 @@
   "planned": 5,
   "pool": 34,
   "rules": {
-   "full_output_no_later_revision": "otherwise, highest half-hour output at least 90 % of normal capacity",
+   "full_output_no_later_revision": "otherwise, the run's highest half-hour average output over the compared half hours (gbb1610:max_metered_output) is at least 90 % of normal capacity",
    "other": "anything else",
    "single_half_hour": "otherwise, exactly one half hour above",
-   "timing": "a revision of the same notice was published later (the exceedance came before it)"
+   "timing": "a revision of the same notice was published later; the check ends at that publication, so the exceedance came before it"
   },
   "seed": "remit-bulletin|hand-check|rf-df-exceeded|2026-12-16"
  },

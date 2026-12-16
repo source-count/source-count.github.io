@@ -10,7 +10,7 @@ tunnisteita. Kannan aggregaattinäkymä remit_b1610_check_export on Elexonin dat
 vientiraja; muut luvut lasketaan kannan omista ratkaisuobjekteista ja tarkistetaan
 näkymää vasten.
 """
-import collections, hashlib, json, math, os, sqlite3, statistics, sys
+import collections, datetime, hashlib, json, math, os, re, sqlite3, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB, FAITH, SAMPLE = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -74,13 +74,20 @@ by_month = table(lambda run, month, retro: f"{month} {stage(run)}")
 retrospective = table(lambda run, month, retro: f"{stage(run)} retrospective={retro}")
 
 # --- ratkaisuobjekteista: muoto, myöhemmät revisiot, katkon tyyppi
+def utc(text):
+    """Julkaisuaika muodossa VVVV-KK-PPTtt:mm:ssZ (kaikki 2 098 ovat tätä muotoa 16.12.) -> datetime UTC.
+    Vertailu tehdään ajoina, ei merkkijonoina; muu muoto pysäyttää ajon."""
+    assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", text), text
+    return datetime.datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+
+
 revisions = {}
 series = collections.defaultdict(list)
 publication_months = collections.Counter()
 for oid, body in db.execute("SELECT id, body FROM epistemic_object WHERE kind = 'remit_revision'"):
     rev = json.loads(body)
     revisions[oid] = rev
-    series[rev["mrid"]].append(rev["source_publish_time_utc"])
+    series[rev["mrid"]].append(utc(rev["source_publish_time_utc"]))
     publication_months[rev["source_publish_time_utc"][:7]] += 1
 
 resolutions = [json.loads(b) for (b,) in db.execute(
@@ -97,7 +104,8 @@ def published_later(res):
     """Onko kannassa saman ilmoituksen (mrid) revisio, joka julkaistiin myöhemmin? Julkaisuaika,
     ei revisionumero: voimassaolo päättyy seuraavan revision julkaisuun."""
     rev = revision_of(res)
-    return any(t > rev["source_publish_time_utc"] for t in series[rev["mrid"]])
+    mine = utc(rev["source_publish_time_utc"])
+    return any(t > mine for t in series[rev["mrid"]])   # sama julkaisuaika ei ole myöhempi, kuten resolverissa
 
 
 def obj(oid):
@@ -144,7 +152,9 @@ for r in drawn:
     rev_id, part = r["question"].split(":")[1], r["question"].split(":")[2]
     claim = obj(f"remit-prop:{rev_id}:{part}")
     normal = kw(obj(f"remit-prop:{rev_id}:normal"))
-    metered = obj(r["basis"][0])
+    # basis[0] on ajon gbb1610:max_metered_output: suurin puolen tunnin keskiteho verratuilla jaksoilla
+    metered = obj(r["basis"][0]) if r.get("basis") else None
+    assert claim and metered and metered["predicate"] == "gbb1610:max_metered_output" and kw(metered) is not None, r["id"]
     planned += revision_of(r).get("unavailability_type") == "Planned"
     same_unit += claim["args"]["unit"] == metered["args"]["unit"]
     if published_later(r):
@@ -159,9 +169,11 @@ hand_check = {"pool": len(pool), "drawn": len(drawn), "seed": SEED,
               "order": "sha256(seed + '|' + resolution id), ascending",
               "planned": planned, "metered_unit_is_notice_unit": same_unit,
               "categories": dict(sorted(categories.items())),
-              "rules": {"timing": "a revision of the same notice was published later (the exceedance came before it)",
+              "rules": {"timing": "a revision of the same notice was published later; the check ends at that publication, "
+                                  "so the exceedance came before it",
                         "single_half_hour": "otherwise, exactly one half hour above",
-                        "full_output_no_later_revision": "otherwise, highest half-hour output at least 90 % of normal capacity",
+                        "full_output_no_later_revision": "otherwise, the run's highest half-hour average output over the compared "
+                                                         "half hours (gbb1610:max_metered_output) is at least 90 % of normal capacity",
                         "other": "anything else"}}
 
 method = obj(METHOD)["check_rules"]

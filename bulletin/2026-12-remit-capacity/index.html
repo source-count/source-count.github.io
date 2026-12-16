@@ -97,7 +97,7 @@ code { font-size: 13px; overflow-wrap: anywhere; }
   <li>For each revision that states a unit's available capacity or an outage profile, we asked one question: did the unit's metered output go above that capacity while the revision was in force? 1,436 revisions had such a statement.</li>
   <li>A notice can be revised several times, and each revision states the capacity anew. We check each revision on its own. In final settlement data, the 243 checked revisions belong to 179 notices, and the 34 exceedances to 29 notices.</li>
   <li>A revision is in force from its event start or its own publication, whichever is later, until its event ends, a revision of the same notice is published after it, or our records end. A revision published at or after the end of its event is checked over its own event window. Only whole half hours inside that time are compared.</li>
-  <li>"Above" means that the average output in a whole half hour was more than the declared capacity plus 1 MW or 2 %, whichever is larger. Average output is twice the metered volume of the half hour. For an outage profile, each half hour is compared with the highest step of the profile that overlaps it.</li>
+  <li>"Above" means that the average output in a whole half hour was more than the declared capacity plus 1 MW or 2 %, whichever is larger. Average output is twice the metered volume of the half hour. For an outage profile, each half hour is compared with the highest step of the profile that overlaps it, and only if the profile covers the whole half hour.</li>
   <li>Settlement runs II, SF, R1, R2 and R3 are provisional and can still change. RF and DF are final. Each checked revision has a result from exactly one run, the one in our metered data for its days, so no revision is counted twice.</li>
 </ul>
 
@@ -122,7 +122,7 @@ code { font-size: 13px; overflow-wrap: anywhere; }
 <h2>3. What an exceedance looked like</h2>
 <ul>
   <li>Of the 34 final-data exceedances, 13 were above the declared capacity in only one half hour, and 9 in every half hour the revision was in force. The median exceedance covered 25 % of the half hours.</li>
-  <li>We drew five of the 34 at random and read them by hand. In all five the outage was planned, and in all five the metered unit was the unit named in the notice. We saw no sign of a unit mix-up or a metering error. The categories below follow written rules that match our reading. The rules are in <a href="scripts/laske_tilastot.py">laske_tilastot.py</a>.
+  <li>We drew five of the 34 at random and read them by hand. In all five the outage was planned, and in all five the metered unit was the unit named in the notice. We saw no sign of a unit mix-up or a metering error. The categories below follow written rules, listed in <a href="scripts/laske_tilastot.py">laske_tilastot.py</a>.
     <ul>
       <li>In two, the unit was producing before its notice was updated or withdrawn. The later revision is in our records.</li><li>In two, the unit ran at or near full output during a declared outage or derating, and our records hold no later revision of the notice.</li><li>In one, output was above the declared capacity in a single half hour.</li>
     </ul>

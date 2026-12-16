@@ -12,7 +12,7 @@ Aja julkaistussa repossa, kansiosta bulletin/2026-12-remit-capacity/:
                    python -B scripts/tee_sivu.py
   Silloin tilastot luetaan tiedostosta data/tilastot.json ja tyyli viereisestä Fingrid-tiedotteesta.
   Tulos kirjoitetaan kansioon _rebuild/, ja lopuksi kerrotaan, onko se tavu tavulta sama kuin
-  julkaistu index.html.
+  julkaistu index.html. Jos ei ole, paluukoodi on 1.
 """
 import html, json, os, shutil, sys
 
@@ -229,7 +229,7 @@ body = f"""<!doctype html>
   <li>For each revision that states a unit's available capacity or an outage profile, we asked one question: did the unit's metered output go above that capacity while the revision was in force? {num(t['checked_revisions'])} revisions had such a statement.</li>
   <li>A notice can be revised several times, and each revision states the capacity anew. We check each revision on its own. In final settlement data, the {fin_n} checked revisions belong to {N['final observed']} notices, and the {fin['exceeded']} exceedances to {N['final exceeded']} notices.</li>
   <li>A revision is in force from its event start or its own publication, whichever is later, until its event ends, a revision of the same notice is published after it, or our records end. A revision published at or after the end of its event is checked over its own event window. Only whole half hours inside that time are compared.</li>
-  <li>"Above" means that the average output in a whole half hour was more than the declared capacity plus {margin_mw:g} MW or {margin_pct:g} %, whichever is larger. Average output is twice the metered volume of the half hour. For an outage profile, each half hour is compared with the highest step of the profile that overlaps it.</li>
+  <li>"Above" means that the average output in a whole half hour was more than the declared capacity plus {margin_mw:g} MW or {margin_pct:g} %, whichever is larger. Average output is twice the metered volume of the half hour. For an outage profile, each half hour is compared with the highest step of the profile that overlaps it, and only if the profile covers the whole half hour.</li>
   <li>Settlement runs II, SF, R1, R2 and R3 are provisional and can still change. RF and DF are final. Each checked revision has a result from exactly one run, the one in our metered data for its days, so no revision is counted twice.</li>
 </ul>
 
@@ -254,7 +254,7 @@ body = f"""<!doctype html>
 <h2>3. What an exceedance looked like</h2>
 <ul>
   <li>Of the {fin['exceeded']} final-data exceedances, {shape['one_exceeding_half_hour']} were above the declared capacity in only one half hour, and {shape['every_half_hour_exceeding']} in every half hour the revision was in force. The median exceedance covered {pct(shape['median_share_of_half_hours_exceeding'], 0)} of the half hours.</li>
-  <li>We drew five of the {fin['exceeded']} at random and read them by hand. In {of_five('planned')} the outage was planned, and in {of_five('metered_unit_is_notice_unit')} the metered unit was the unit named in the notice. We saw no sign of a unit mix-up or a metering error. The categories below follow written rules that match our reading. The rules are in <a href="scripts/laske_tilastot.py">laske_tilastot.py</a>.
+  <li>We drew five of the {fin['exceeded']} at random and read them by hand. In {of_five('planned')} the outage was planned, and in {of_five('metered_unit_is_notice_unit')} the metered unit was the unit named in the notice. We saw no sign of a unit mix-up or a metering error. The categories below follow written rules, listed in <a href="scripts/laske_tilastot.py">laske_tilastot.py</a>.
     <ul>
       {"".join(hand_items)}
     </ul>
@@ -317,6 +317,8 @@ if problems:
 if PUBLISHED:
     same = open(os.path.join(OUTDIR, "index.html"), "rb").read() == open(os.path.join(BULLETIN, "index.html"), "rb").read()
     print("ok", os.path.normpath(OUTDIR), "; claims", len(CLAIMS), "all true; page check passed; same as published:", same)
+    if not same:
+        raise SystemExit("uudelleen rakennettu sivu eroaa julkaistusta index.html:stä")
 else:
     os.makedirs(os.path.join(OUTDIR, "scripts"))
     os.makedirs(os.path.join(OUTDIR, "data"))
