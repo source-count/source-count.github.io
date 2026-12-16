@@ -34,6 +34,12 @@ a.item:hover { border-color: var(--accent); }
 .item p { margin: 0; color: var(--ink-2); font-size: 15px; }
 .kind { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); }
 footer { margin-top: 48px; color: var(--ink-2); font-size: 14px; }
+.offer { background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; padding: 16px 20px; margin: 0 0 32px; }
+.offer h2 { font-size: 18px; margin: 0 0 8px; }
+.offer p { margin: 8px 0; }
+.offer ul { margin: 8px 0; padding-left: 20px; }
+.offer li { margin: 4px 0; }
+a { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -41,22 +47,21 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 14px; }
 <h1>Source Count</h1>
 <p class="lead">How many independent sources does a claim actually have? Count the roots, not the mentions.</p>
 
-<a class="item" href="essay/">
-  <span class="kind">Essay</span>
-  <h2>How many independent sources does this claim actually have?</h2>
-  <p>Three rules for weighing a claim: the author is the root, not the channel; an unchecked dependency is not independence; whether a claim is true is settled only by a forecast made before the evidence.</p>
-</a>
+<section class="offer">
+  <h2>Data for energy platforms, trading desks and statistics users</h2>
+  <p>Source Count captures public data every day and records what was published, when, and what changed afterwards. Delivered as daily files or an API, licensed for use in your own product.</p>
+  <ul>
+    <li><strong>Publication health:</strong> flags when a source stalls, leaves gaps or catches up late.</li>
+    <li><strong>Revision history:</strong> first-published values and every later revision, so backtests use only what was published at the time.</li>
+    <li><strong>Notice checks:</strong> REMIT outage notices checked against metered output.</li>
+  </ul>
+  <p>Free 4-week pilot on two or three sources you choose. Contact: <a href="mailto:joni@source-count.com">joni@source-count.com</a></p>
+</section>
 
-<a class="item" href="report/">
-  <span class="kind">Sample report</span>
-  <h2>Two datasets, one source</h2>
-  <p>How Finnish electricity consumption data changes after publication, and why two datasets whose hourly totals stay within 0.03 % of each other rest, by the publisher's own description, on one body of metering data.</p>
-</a>
-
-<a class="item" href="preregistration/">
-  <span class="kind">Preregistration</span>
-  <h2>Revision fingerprints</h2>
-  <p>Six predictions on the corrections made to Finnish electricity data after publication, written on 16 October 2026 before the data that decides them existed. The results, scored on 15 November 2026, are published with the scripts and data.</p>
+<a class="item" href="bulletin/2026-12-remit-capacity/">
+  <span class="kind">Bulletin</span>
+  <h2>Metered output went above the declared capacity in 34 of 243 checked outage notice revisions</h2>
+  <p>Great Britain REMIT outage notices checked against the units' metered output. In final settlement data, output went above the declared capacity in at least one half hour for 14.0 % of checked notice revisions. What that does and does not mean.</p>
 </a>
 
 <a class="item" href="bulletin/2026-12-fingrid-stall/">
@@ -71,13 +76,25 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 14px; }
   <p>Six predictions on how the monthly case counts in Finland's open infectious disease statistics (THL) change after publication, registered on 14 December 2026 before the evaluation period began. To be scored after 31 January 2027.</p>
 </a>
 
-<a class="item" href="bulletin/2026-12-remit-capacity/">
-  <span class="kind">Bulletin</span>
-  <h2>Metered output went above the declared capacity in 34 of 243 checked outage notice revisions</h2>
-  <p>Great Britain REMIT outage notices checked against the units' metered output. In final settlement data, output went above the declared capacity in at least one half hour for 14.0 % of checked notice revisions. What that does and does not mean.</p>
+<a class="item" href="preregistration/">
+  <span class="kind">Preregistration</span>
+  <h2>Revision fingerprints</h2>
+  <p>Six predictions on the corrections made to Finnish electricity data after publication, written on 16 October 2026 before the data that decides them existed. The results, scored on 15 November 2026, are published with the scripts and data.</p>
 </a>
 
-<footer>Source Count, by Joni Harju. Text prepared with AI assistance. Data examples use open data from Fingrid and Fingrid Datahub Oy (data.fingrid.fi) under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and BMRS data from Elexon (Contains BMRS data © Elexon Limited copyright and database right 2026, <a href="https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/">BMRS Data Licence</a>); see each page for sources, licences and changes.</footer>
+<a class="item" href="report/">
+  <span class="kind">Sample report</span>
+  <h2>Two datasets, one source</h2>
+  <p>How Finnish electricity consumption data changes after publication, and why two datasets whose hourly totals stay within 0.03 % of each other rest, by the publisher's own description, on one body of metering data.</p>
+</a>
+
+<a class="item" href="essay/">
+  <span class="kind">Essay</span>
+  <h2>How many independent sources does this claim actually have?</h2>
+  <p>Three rules for weighing a claim: the author is the root, not the channel; an unchecked dependency is not independence; whether a claim is true is settled only by a forecast made before the evidence.</p>
+</a>
+
+<footer>Source Count, by Joni Harju (<a href="mailto:joni@source-count.com">joni@source-count.com</a>). Text prepared with AI assistance. Data examples use open data from Fingrid and Fingrid Datahub Oy (data.fingrid.fi) under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and BMRS data from Elexon (Contains BMRS data © Elexon Limited copyright and database right 2026, <a href="https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/">BMRS Data Licence</a>); see each page for sources, licences and changes.</footer>
 </main>
 </body>
 </html>
