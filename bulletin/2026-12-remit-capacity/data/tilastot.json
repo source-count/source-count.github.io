@@ -1,0 +1,320 @@
+{
+ "attribution": "Contains BMRS data © Elexon Limited copyright and database right 2026",
+ "b1610_first_day": "2023-09-10",
+ "b1610_last_day": "2026-09-16",
+ "b1610_unit_days": 3115,
+ "by_month": {
+  "2023-09 final": {
+   "exceeded": 14,
+   "exceeded_share": 0.1094,
+   "not_observable": 0,
+   "within": 114
+  },
+  "2023-09 none": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 32,
+   "within": 0
+  },
+  "2025-02 final": {
+   "exceeded": 0,
+   "exceeded_share": 0.0,
+   "not_observable": 0,
+   "within": 2
+  },
+  "2025-03 final": {
+   "exceeded": 17,
+   "exceeded_share": 0.1589,
+   "not_observable": 0,
+   "within": 90
+  },
+  "2025-03 none": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 23,
+   "within": 0
+  },
+  "2025-04 final": {
+   "exceeded": 2,
+   "exceeded_share": 0.4,
+   "not_observable": 0,
+   "within": 3
+  },
+  "2025-05 final": {
+   "exceeded": 1,
+   "exceeded_share": 1.0,
+   "not_observable": 0,
+   "within": 0
+  },
+  "2026-02 provisional": {
+   "exceeded": 2,
+   "exceeded_share": 0.3333,
+   "not_observable": 0,
+   "within": 4
+  },
+  "2026-03 none": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 42,
+   "within": 0
+  },
+  "2026-03 provisional": {
+   "exceeded": 32,
+   "exceeded_share": 0.2963,
+   "not_observable": 0,
+   "within": 76
+  },
+  "2026-05 none": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 2,
+   "within": 0
+  },
+  "2026-05 provisional": {
+   "exceeded": 4,
+   "exceeded_share": 0.129,
+   "not_observable": 0,
+   "within": 27
+  },
+  "2026-06 none": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 2,
+   "within": 0
+  },
+  "2026-06 provisional": {
+   "exceeded": 0,
+   "exceeded_share": 0.0,
+   "not_observable": 0,
+   "within": 4
+  },
+  "2026-07 none": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 36,
+   "within": 0
+  },
+  "2026-07 provisional": {
+   "exceeded": 21,
+   "exceeded_share": 0.1409,
+   "not_observable": 0,
+   "within": 128
+  },
+  "2026-08 none": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 200,
+   "within": 0
+  },
+  "2026-08 provisional": {
+   "exceeded": 74,
+   "exceeded_share": 0.1457,
+   "not_observable": 0,
+   "within": 434
+  },
+  "2026-09 none": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 4,
+   "within": 0
+  },
+  "2026-09 provisional": {
+   "exceeded": 22,
+   "exceeded_share": 0.4783,
+   "not_observable": 0,
+   "within": 24
+  }
+ },
+ "by_run_type": {
+  "DF": {
+   "exceeded": 14,
+   "exceeded_share": 0.1094,
+   "not_observable": 0,
+   "within": 114
+  },
+  "R1": {
+   "exceeded": 65,
+   "exceeded_share": 0.1519,
+   "not_observable": 0,
+   "within": 363
+  },
+  "R2": {
+   "exceeded": 56,
+   "exceeded_share": 0.1867,
+   "not_observable": 0,
+   "within": 244
+  },
+  "R3": {
+   "exceeded": 34,
+   "exceeded_share": 0.2742,
+   "not_observable": 0,
+   "within": 90
+  },
+  "RF": {
+   "exceeded": 20,
+   "exceeded_share": 0.1739,
+   "not_observable": 0,
+   "within": 95
+  },
+  "none": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 341,
+   "within": 0
+  }
+ },
+ "by_stage": {
+  "final": {
+   "exceeded": 34,
+   "exceeded_share": 0.1399,
+   "not_observable": 0,
+   "within": 209
+  },
+  "none": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 341,
+   "within": 0
+  },
+  "provisional": {
+   "exceeded": 155,
+   "exceeded_share": 0.1819,
+   "not_observable": 0,
+   "within": 697
+  }
+ },
+ "by_unavailability_type": {
+  "final Planned exceeded": 23,
+  "final Planned within": 131,
+  "final Unplanned exceeded": 11,
+  "final Unplanned within": 78,
+  "none Planned not_observable": 102,
+  "none Unplanned not_observable": 239,
+  "provisional Planned exceeded": 70,
+  "provisional Planned within": 352,
+  "provisional Unplanned exceeded": 85,
+  "provisional Unplanned within": 345
+ },
+ "check_method": "remit_b1610_capacity_check@1.0",
+ "checked_revisions": 1436,
+ "database_sha256": "6942be722ea48b95fc42bdf1a4033e8c43b82a7a0ea3cb096110e166fe7186f0",
+ "distinct_notices": {
+  "final exceeded": 29,
+  "final observed": 179,
+  "final within": 158,
+  "none not_observable": 200,
+  "provisional exceeded": 112,
+  "provisional observed": 498,
+  "provisional within": 412
+ },
+ "exceedance_shape": {
+  "final": {
+   "claims": 34,
+   "every_half_hour_exceeding": 9,
+   "median_share_of_half_hours_exceeding": 0.2498,
+   "one_exceeding_half_hour": 13
+  },
+  "provisional": {
+   "claims": 155,
+   "every_half_hour_exceeding": 52,
+   "median_share_of_half_hours_exceeding": 0.5,
+   "one_exceeding_half_hour": 59
+  }
+ },
+ "faithfulness": {
+  "audited": 40,
+  "checked_at": "2026-12-16T14:06:25Z",
+  "faithful": 40,
+  "frame": "random_global",
+  "interval_95": [
+   0.9119,
+   1.0
+  ],
+  "inventory": 8531,
+  "method": "remit_extraction_faithfulness_audit@2.0",
+  "sample_sha256": "765b92cb5281bffa1a4d8ffb0287fb73216093ee89b443ace2eaf2f4612fab3d",
+  "sampled": 40,
+  "summary_sha256": "13bc01c250d4125cb2c5cf8f8732bed1b12f1b1ae1a3f9f2d5aa647d4b431716",
+  "unauditable": 0
+ },
+ "hand_check": {
+  "drawn": 5,
+  "order": "sha256(seed + '|' + resolution id), ascending",
+  "pool": 34,
+  "seed": "remit-bulletin|hand-check|rf-df-exceeded|2026-12-16"
+ },
+ "later_revision": {
+  "final exceeded": {
+   "claims": 34,
+   "later_revision_in_ledger": 10,
+   "share": 0.2941
+  },
+  "final within": {
+   "claims": 209,
+   "later_revision_in_ledger": 69,
+   "share": 0.3301
+  },
+  "provisional exceeded": {
+   "claims": 155,
+   "later_revision_in_ledger": 55,
+   "share": 0.3548
+  },
+  "provisional within": {
+   "claims": 697,
+   "later_revision_in_ledger": 346,
+   "share": 0.4964
+  }
+ },
+ "questions": 1436,
+ "remit_revisions_by_publication_month": {
+  "2023-09": 224,
+  "2025-03": 169,
+  "2026-03": 229,
+  "2026-05": 34,
+  "2026-06": 6,
+  "2026-07": 310,
+  "2026-08": 1099,
+  "2026-09": 27
+ },
+ "remit_revisions_in_ledger": 2098,
+ "resolutions": 1436,
+ "retrospective": {
+  "final retrospective=0": {
+   "exceeded": 28,
+   "exceeded_share": 0.1489,
+   "not_observable": 0,
+   "within": 160
+  },
+  "final retrospective=1": {
+   "exceeded": 6,
+   "exceeded_share": 0.1091,
+   "not_observable": 0,
+   "within": 49
+  },
+  "none retrospective=0": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 323,
+   "within": 0
+  },
+  "none retrospective=1": {
+   "exceeded": 0,
+   "exceeded_share": null,
+   "not_observable": 18,
+   "within": 0
+  },
+  "provisional retrospective=0": {
+   "exceeded": 135,
+   "exceeded_share": 0.2015,
+   "not_observable": 0,
+   "within": 535
+  },
+  "provisional retrospective=1": {
+   "exceeded": 20,
+   "exceeded_share": 0.1099,
+   "not_observable": 0,
+   "within": 162
+  }
+ },
+ "tool": "bulletin-remit-20261216/laske_tilastot.py"
+}
